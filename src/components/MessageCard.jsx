@@ -80,7 +80,8 @@ Tumhare chehre par hamesha muskurahat rahe aur hamari kahani mein pyaar ke naye-
 
 Yeh toh bas shuruaat hai, meri Kaju. Abhi toh humein saath milkar hazaaron khoobsurat yaadein banani hain.
 
-Happy New Year 2027, Kaju! 🥹❤️
+Happy New Year 2027, Mera Kajuuuuuu! 🥹❤️
+love you so much babyyyyyyyy ❤️❤️
 
 With lots of love,
 Nitin`;

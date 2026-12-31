@@ -16,18 +16,18 @@
   background:
     radial-gradient(
       ellipse at 15% 20%,
-      rgba(201, 63, 112, 0.2),
+      rgba(201, 63, 112, 0.22),
       transparent 45%
     ),
     radial-gradient(
       ellipse at 85% 80%,
-      rgba(158, 49, 89, 0.2),
+      rgba(158, 49, 89, 0.25),
       transparent 45%
     ),
     linear-gradient(
       135deg,
       #260817 0%,
-      #4a1028 50%,
+      #421329 50%,
       #2b0919 100%
     );
 
@@ -112,17 +112,17 @@
 
   background: linear-gradient(
     145deg,
-    rgba(255, 240, 244, 0.12),
-    rgba(255, 224, 235, 0.06)
+    rgba(116, 39, 75, 0.42),
+    rgba(74, 16, 40, 0.55)
   );
 
-  border: 1px solid rgba(245, 183, 200, 0.25);
+  border: 1px solid rgba(232, 121, 160, 0.3);
 
   border-radius: 25px;
 
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(201, 63, 112, 0.12);
+    0 0 30px rgba(201, 63, 112, 0.16);
 
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -347,6 +347,8 @@
   justify-content: flex-start;
 
   margin-bottom: 10px;
+
+  background: transparent;
 }
 
 .celebration-title {

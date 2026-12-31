@@ -1,8 +1,3 @@
-
-/* =========================================
-   ROMANTIC NEW YEAR 2027 - GLOBAL STYLES
-========================================= */
-
 :root {
   --wine: #4a1028;
   --deep-wine: #2b0919;
@@ -298,7 +293,6 @@ button {
 .celebrate-btn:not(:disabled) {
   animation: pulseCelebrate 2.5s ease-in-out infinite;
 }
-
 @keyframes pulseCelebrate {
   0%, 100% {
     box-shadow: 0 12px 30px rgba(201, 63, 112, 0.3);
