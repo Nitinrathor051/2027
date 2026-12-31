@@ -1,0 +1,386 @@
+
+/* =========================================
+   ROMANTIC COUNTDOWN - NEW YEAR 2027
+========================================= */
+
+/* Countdown Section */
+
+.countdown {
+  width: 100%;
+  max-width: 750px;
+  padding: 20px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Countdown Timer */
+
+.flip-timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  perspective: 1000px;
+}
+
+/* Individual Digit */
+
+.digit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Flip Card */
+
+.card {
+  width: 88px;
+  height: 100px;
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 600px;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.2));
+}
+
+/* Card Content */
+
+.card .text {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+
+  color: #fff0f4;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(112, 27, 59, 0.95),
+      rgba(43, 9, 25, 0.98)
+    );
+
+  border: 1px solid rgba(245, 183, 200, 0.45);
+  border-radius: 16px;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.2),
+    0 0 20px rgba(201, 63, 112, 0.12);
+
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+
+/* Soft Card Shine */
+
+.card .text::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 45%,
+    rgba(232, 121, 160, 0.08)
+  );
+
+  pointer-events: none;
+}
+
+/* Middle Divider */
+
+.card .text::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 183, 200, 0.35) 20%,
+    rgba(245, 183, 200, 0.35) 80%,
+    transparent
+  );
+
+  z-index: 1;
+}
+
+/* Flip Animation */
+
+.card.flip .text {
+  animation: flipCard 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes flipCard {
+  0% {
+    transform: rotateX(0deg);
+  }
+
+  50% {
+    transform: rotateX(-90deg);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+/* Timer Labels */
+
+.label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+
+  color: #f5b7c8;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  text-shadow: 0 2px 8px rgba(232, 121, 160, 0.3);
+}
+
+/* Countdown Celebration */
+
+.birthday-celebration {
+  font-family: "Playfair Display", Georgia, serif;
+
+  font-size: 2.6rem;
+  font-weight: 700;
+
+  background: linear-gradient(
+    120deg,
+    #f5b7c8,
+    #ffffff,
+    #e879a0,
+    #f5b7c8
+  );
+
+  background-size: 200% auto;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    romanticGlow 4s ease infinite,
+    bounce 2.5s ease-in-out infinite;
+
+  display: inline-block;
+  padding: 15px;
+
+  text-align: center;
+  line-height: 1.3;
+
+  filter: drop-shadow(0 5px 15px rgba(232, 121, 160, 0.2));
+}
+
+@keyframes romanticGlow {
+  0%, 100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Test Button */
+
+.test-button {
+  margin: 30px auto 0;
+  padding: 14px 34px;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  color: #fffafd;
+
+  background: linear-gradient(
+    135deg,
+    #a92859,
+    #e879a0
+  );
+
+  border: 1px solid rgba(255, 220, 232, 0.3);
+  border-radius: 50px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 25px rgba(201, 63, 112, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+  transition: all 0.3s ease;
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  display: block;
+}
+
+.test-button:hover {
+  transform: translateY(-3px) scale(1.04);
+
+  box-shadow:
+    0 12px 30px rgba(232, 121, 160, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.test-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .flip-timer {
+    gap: 18px;
+  }
+
+  .card {
+    width: 76px;
+    height: 88px;
+  }
+
+  .card .text {
+    font-size: 2.8rem;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .countdown {
+    padding: 15px 10px;
+  }
+
+  .flip-timer {
+    gap: 14px;
+  }
+
+  .digit {
+    gap: 9px;
+  }
+
+  .card {
+    width: 65px;
+    height: 76px;
+  }
+
+  .card .text {
+    font-size: 2.35rem;
+    border-radius: 12px;
+  }
+
+  .label {
+    font-size: 0.65rem;
+    letter-spacing: 1.3px;
+  }
+
+  .birthday-celebration {
+    font-size: 2rem;
+    padding: 12px;
+  }
+
+  .test-button {
+    padding: 12px 28px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra Small Mobile */
+
+@media (max-width: 375px) {
+  .countdown {
+    padding: 12px 5px;
+  }
+
+  .flip-timer {
+    gap: 10px;
+  }
+
+  .card {
+    width: 58px;
+    height: 68px;
+  }
+
+  .card .text {
+    font-size: 2rem;
+    border-radius: 10px;
+  }
+
+  .label {
+    font-size: 0.58rem;
+    letter-spacing: 1px;
+  }
+
+  .birthday-celebration {
+    font-size: 1.65rem;
+    padding: 10px;
+  }
+
+  .test-button {
+    padding: 11px 24px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile Landscape */
+
+@media (max-width: 932px) and (orientation: landscape) {
+  .countdown {
+    padding: 8px;
+  }
+
+  .flip-timer {
+    gap: 12px;
+  }
+
+  .card {
+    width: 58px;
+    height: 65px;
+  }
+
+  .card .text {
+    font-size: 2rem;
+  }
+
+  .digit {
+    gap: 6px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .card.flip .text,
+  .birthday-celebration {
+    animation: none;
+  }
+}

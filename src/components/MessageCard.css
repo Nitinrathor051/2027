@@ -1,0 +1,974 @@
+
+/* =========================================
+   MESSAGE PAGE
+========================================= */
+
+.message {
+  padding: 20px;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  opacity: 1;
+  transform: translateY(0);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 63, 112, 0.5) transparent;
+}
+
+/* Message Heading */
+
+.message h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 10px 0 25px;
+  padding-top: max(env(safe-area-inset-top), 10px);
+  color: #fff0f4;
+  letter-spacing: 0.4px;
+  flex-shrink: 0;
+  text-shadow: 0 4px 20px rgba(232, 121, 160, 0.25);
+}
+
+/* =========================================
+   CURTAIN CONTAINER
+========================================= */
+
+.curtain-container {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  height: 450px;
+  max-height: 55vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 63, 112, 0.14),
+    transparent 70%
+  );
+}
+
+/* =========================================
+   CURTAIN WRAPPER
+========================================= */
+
+.curtain-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  z-index: 10;
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+
+.curtain-wrapper.opening {
+  pointer-events: none;
+}
+
+/* Individual Curtains */
+
+.curtain {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform-origin: top;
+}
+
+/* Left Curtain */
+
+.curtain-left {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      transparent 12px,
+      rgba(0, 0, 0, 0.12) 24px
+    ),
+    linear-gradient(
+      to right,
+      #260817 0%,
+      #701b3b 45%,
+      #9e3159 100%
+    );
+  transform-origin: left center;
+  box-shadow: 8px 0 25px rgba(0, 0, 0, 0.35);
+  border-right: 2px solid rgba(245, 183, 200, 0.35);
+}
+
+/* Right Curtain */
+
+.curtain-right {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      transparent 12px,
+      rgba(0, 0, 0, 0.12) 24px
+    ),
+    linear-gradient(
+      to left,
+      #260817 0%,
+      #701b3b 45%,
+      #9e3159 100%
+    );
+  transform-origin: right center;
+  box-shadow: -8px 0 25px rgba(0, 0, 0, 0.35);
+  border-left: 2px solid rgba(245, 183, 200, 0.35);
+}
+
+/* Velvet Fabric Texture */
+
+.curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 9px,
+    rgba(0, 0, 0, 0.1) 10px,
+    rgba(255, 255, 255, 0.035) 12px
+  );
+  pointer-events: none;
+}
+
+/* Curtain Rod */
+
+.curtain-rod {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(
+    to bottom,
+    #f5b7c8,
+    #b76e85,
+    #701b3b
+  );
+  border-radius: 10px;
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(232, 121, 160, 0.2);
+  z-index: 11;
+}
+
+/* Rod Decorative Ends */
+
+.curtain-rod::before,
+.curtain-rod::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff0f4,
+    #e879a0 55%,
+    #9e3159
+  );
+  border-radius: 50%;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(232, 121, 160, 0.3);
+}
+
+.curtain-rod::before {
+  left: -14px;
+}
+
+.curtain-rod::after {
+  right: -14px;
+}
+
+/* Opened Curtain State */
+
+.curtain-wrapper.opened .curtain-left {
+  transform: translateX(-100%) rotateY(-15deg);
+}
+
+.curtain-wrapper.opened .curtain-right {
+  transform: translateX(100%) rotateY(15deg);
+}
+
+/* =========================================
+   CURTAIN CLICK HINT
+========================================= */
+
+.curtain-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  background: rgba(255, 240, 244, 0.96);
+  color: #701b3b;
+  padding: 15px 32px;
+  border-radius: 50px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(232, 121, 160, 0.25);
+  pointer-events: none;
+  animation: hintPulse 2s ease-in-out infinite;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+.curtain-wrapper.opening .curtain-hint,
+.curtain-wrapper.opened .curtain-hint {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* =========================================
+   MESSAGE CONTENT
+========================================= */
+
+.message-content {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 1s ease 0.8s,
+    transform 1s ease 0.8s;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.message-content.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Romantic Message Card */
+
+.message-content .typed-text {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 240, 244, 0.98),
+    rgba(255, 224, 235, 0.97)
+  );
+  padding: 30px 35px;
+  border-radius: 18px;
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.3),
+    0 0 25px rgba(232, 121, 160, 0.12);
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #4a1028;
+  text-align: left;
+  border: 1px solid rgba(201, 63, 112, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  white-space: pre-line;
+  max-height: 50vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 650px;
+  scrollbar-width: thin;
+  scrollbar-color:
+    rgba(201, 63, 112, 0.55)
+    rgba(201, 63, 112, 0.08);
+}
+
+/* Message Scrollbar */
+
+.message-content .typed-text::-webkit-scrollbar {
+  width: 5px;
+}
+
+.message-content .typed-text::-webkit-scrollbar-track {
+  background: rgba(201, 63, 112, 0.08);
+  border-radius: 10px;
+}
+
+.message-content .typed-text::-webkit-scrollbar-thumb {
+  background: rgba(201, 63, 112, 0.5);
+  border-radius: 10px;
+}
+
+/* =========================================
+   TIMELINE INTRO BUTTON
+========================================= */
+
+.timeline-start-btn,
+.timeline-gallery-btn {
+  border: 1px solid rgba(255, 220, 230, 0.5);
+  background: linear-gradient(
+    135deg,
+    #9e3159,
+    #701b3b
+  );
+  color: #fff0f4;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(70, 10, 35, 0.2);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  margin: 20px auto 30px;
+  flex-shrink: 0;
+}
+
+.timeline-start-btn:hover,
+.timeline-gallery-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(112, 27, 59, 0.3);
+}
+
+.timeline-start-btn span {
+  margin-left: 8px;
+  color: #ffdce8;
+}
+
+/* =========================================
+   MEMORY TIMELINE
+========================================= */
+
+.memory-timeline {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 15px 50px;
+  color: #4a1028;
+  box-sizing: border-box;
+  animation: timelineAppear 0.6s ease both;
+}
+
+@keyframes timelineAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Timeline Heading */
+
+.timeline-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.timeline-eyebrow {
+  display: inline-block;
+  color: #c36b89;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.timeline-heading h2 {
+  color: #701b3b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 5px 0 12px;
+  padding: 0;
+  text-shadow: none;
+}
+
+.timeline-heading p {
+  color: #805467;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* Timeline Center Line */
+
+.timeline-track {
+  position: relative;
+  width: 100%;
+  padding: 5px 0;
+}
+
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #d98ba5 8%,
+    #c36b89 90%,
+    transparent
+  );
+}
+
+/* Timeline Cards */
+
+.memory-card {
+  position: relative;
+  width: 50%;
+  padding: 0 42px 55px;
+  box-sizing: border-box;
+}
+
+.memory-left {
+  margin-right: auto;
+  text-align: right;
+}
+
+.memory-right {
+  margin-left: 50%;
+  text-align: left;
+}
+
+/* Timeline Dots */
+
+.memory-dot {
+  position: absolute;
+  top: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff0f4;
+  border: 2px solid #d98ba5;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  z-index: 2;
+  box-shadow: 0 0 0 6px rgba(255, 240, 244, 0.6);
+}
+
+.memory-left .memory-dot {
+  right: -21px;
+}
+
+.memory-right .memory-dot {
+  left: -21px;
+}
+
+/* Memory Card Appearance */
+
+.memory-card-inner {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    #fffaf8,
+    #ffeaf0
+  );
+  border: 1px solid rgba(201, 63, 112, 0.2);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 12px 35px rgba(80, 20, 45, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.memory-card-inner:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(80, 20, 45, 0.16);
+}
+
+.memory-number {
+  color: #c36b89;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.memory-card-inner h3 {
+  color: #701b3b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  margin: 12px 0 8px;
+}
+
+.memory-card-inner h4 {
+  color: #a64b6d;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.memory-card-inner p {
+  color: #76505e;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.memory-heart {
+  display: block;
+  color: #c36b89;
+  font-size: 1.5rem;
+  margin-top: 12px;
+}
+
+/* =========================================
+   TIMELINE ENDING
+========================================= */
+
+.timeline-ending {
+  text-align: center;
+  max-width: 600px;
+  margin: 25px auto 0;
+  padding: 35px 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 240, 244, 0.95),
+    rgba(255, 224, 235, 0.9)
+  );
+  border: 1px solid rgba(201, 63, 112, 0.2);
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(80, 20, 45, 0.1);
+}
+
+.timeline-ending-icon {
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+
+.timeline-ending h3 {
+  color: #701b3b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.65rem;
+  margin: 8px 0 12px;
+}
+
+.timeline-ending p {
+  color: #76505e;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin: 0 auto;
+  max-width: 450px;
+}
+
+.timeline-gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.timeline-gallery-btn span {
+  font-size: 1.2rem;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .message {
+    padding: 15px;
+  }
+
+  .curtain-container {
+    max-width: 650px;
+    height: 400px;
+    max-height: 50vh;
+  }
+
+  .message h2 {
+    font-size: 1.8rem;
+    margin: 0 0 15px;
+  }
+
+  .message-content .typed-text {
+    padding: 25px 28px;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    max-height: 42vh;
+  }
+
+  .curtain-hint {
+    font-size: 1rem;
+    padding: 14px 28px;
+  }
+}
+
+/* =========================================
+   SMALL TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+  .message {
+    padding: 12px 15px;
+    max-width: 100%;
+  }
+
+  .curtain-container {
+    height: 350px;
+    max-height: 45vh;
+  }
+
+  .message h2 {
+    font-size: 1.6rem;
+    margin: 0 0 12px;
+  }
+
+  .message-content .typed-text {
+    padding: 22px 24px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-height: 40vh;
+  }
+
+  .curtain-hint {
+    font-size: 0.95rem;
+    padding: 13px 25px;
+  }
+}
+
+/* =========================================
+   MOBILE PORTRAIT
+========================================= */
+
+@media (max-width: 600px) {
+  .message {
+    padding: 15px 10px;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .curtain-container {
+    max-width: 100%;
+    height: 320px;
+    max-height: 45vh;
+    perspective: 800px;
+  }
+
+  .message h2 {
+    font-size: 1.45rem;
+    margin: 5px 0 15px;
+    padding: 0 10px;
+  }
+
+  .message-content {
+    padding: 12px;
+  }
+
+  .message-content .typed-text {
+    padding: 20px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    max-height: 38vh;
+    border-radius: 15px;
+  }
+
+  .curtain-hint {
+    font-size: 0.9rem;
+    padding: 12px 22px;
+    border-radius: 40px;
+  }
+
+  .curtain-rod {
+    height: 15px;
+    top: -15px;
+  }
+
+  .curtain-rod::before,
+  .curtain-rod::after {
+    width: 22px;
+    height: 22px;
+  }
+
+  .curtain-rod::before {
+    left: -11px;
+  }
+
+  .curtain-rod::after {
+    right: -11px;
+  }
+
+  .curtain {
+    transition:
+      transform 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .message {
+    padding: 12px 8px;
+  }
+
+  .curtain-container {
+    min-height: 280px;
+    margin: 10px auto;
+  }
+
+  .message h2 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .message-content .typed-text {
+    padding: 18px 16px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    max-height: 42vh;
+    border-radius: 13px;
+  }
+
+  .curtain-hint {
+    font-size: 0.85rem;
+    padding: 11px 20px;
+  }
+
+  .curtain-rod {
+    height: 14px;
+    top: -14px;
+  }
+
+  .curtain-rod::before,
+  .curtain-rod::after {
+    width: 20px;
+    height: 20px;
+  }
+
+  .curtain-wrapper.opened .curtain-left {
+    transform: translateX(-100%) rotateY(-10deg);
+  }
+
+  .curtain-wrapper.opened .curtain-right {
+    transform: translateX(100%) rotateY(10deg);
+  }
+}
+
+/* =========================================
+   TIMELINE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .memory-timeline {
+    padding: 25px 5px 35px;
+  }
+
+  .timeline-heading {
+    margin-bottom: 35px;
+  }
+
+  .timeline-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+  }
+
+  .timeline-heading h2 {
+    font-size: 2rem;
+  }
+
+  .timeline-heading p {
+    font-size: 0.85rem;
+    padding: 0 10px;
+  }
+
+  .timeline-track::before {
+    left: 20px;
+  }
+
+  .memory-card,
+  .memory-right,
+  .memory-left {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 30px 58px;
+    text-align: left;
+  }
+
+  .memory-left .memory-dot,
+  .memory-right .memory-dot {
+    left: 0;
+    right: auto;
+    width: 40px;
+    height: 40px;
+  }
+
+  .memory-card-inner {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .memory-card-inner h3 {
+    font-size: 1.3rem;
+  }
+
+  .memory-card-inner h4 {
+    font-size: 0.82rem;
+  }
+
+  .memory-card-inner p {
+    font-size: 0.82rem;
+  }
+
+  .timeline-ending {
+    padding: 28px 16px;
+  }
+
+  .timeline-ending h3 {
+    font-size: 1.4rem;
+  }
+
+  .timeline-ending p {
+    font-size: 0.84rem;
+  }
+
+  .timeline-gallery-btn {
+    padding: 13px 20px;
+    font-size: 0.85rem;
+  }
+
+  .timeline-start-btn {
+    font-size: 0.88rem;
+    padding: 13px 22px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .message {
+    padding: 10px 5px;
+  }
+
+  .curtain-container {
+    min-height: 250px;
+  }
+
+  .message h2 {
+    font-size: 1.2rem;
+  }
+
+  .message-content .typed-text {
+    padding: 16px 14px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .curtain-hint {
+    font-size: 0.8rem;
+    padding: 10px 17px;
+  }
+
+  .timeline-heading h2 {
+    font-size: 1.7rem;
+  }
+
+  .memory-card {
+    padding-left: 52px;
+  }
+
+  .memory-card-inner {
+    padding: 16px;
+  }
+}
+
+/* =========================================
+   LANDSCAPE MOBILE
+========================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .message {
+    padding: 8px 15px;
+  }
+
+  .curtain-container {
+    min-height: 220px;
+    height: 45vh;
+  }
+
+  .message h2 {
+    font-size: 1.3rem;
+    margin: 0 0 8px;
+  }
+
+  .message-content .typed-text {
+    max-height: 60vh;
+    padding: 16px 22px;
+    font-size: 0.88rem;
+  }
+
+  .curtain-hint {
+    font-size: 0.85rem;
+    padding: 9px 20px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain,
+  .curtain-hint,
+  .message-content,
+  .message-content .typed-text,
+  .memory-timeline,
+  .memory-card-inner,
+  .timeline-start-btn,
+  .timeline-gallery-btn {
+    animation: none;
+    transition: none;
+  }
+}
